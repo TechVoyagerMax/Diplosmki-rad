@@ -1,0 +1,28 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package so.nivo_takmicenja;
+
+import domain.NivoTakmicenja;
+import so.AbstractSO;
+
+/**
+ *
+ * @author pc
+ */
+public class GetAllNivoTakmicenjaSO extends AbstractSO{
+
+    @Override
+    protected void validate(Object o) throws Exception {
+        if(o==null || !(o instanceof NivoTakmicenja)){
+            throw new Exception("Nije dobrog tipa prosledjeni objekat");
+        }
+    }
+
+    @Override
+    protected Object executeOperation(Object o, Object o1, String s) throws Exception {
+        return repository.getAll((NivoTakmicenja)o);
+    }
+    
+}
